@@ -69,7 +69,7 @@ def make_stft_objects(
     "decimation.method": "default",
     "decimation.sample_rate": 0.0625,
     "stft.per_window_detrend_type": "linear",
-    "stft.prewhitening_type": "first difference",
+    "stft.prewhitening.type": "first difference",
     "stft.window.clock_zero_type": "ignore",
     "stft.window.num_samples": 128,
     "stft.window.overlap": 32,
@@ -512,6 +512,10 @@ def run_ts_to_stft(
             sample_rate=windowing_scheme.sample_rate,
             results=prewhitening_results,
         )
+        for channel_id, result in prewhitening_results.items():
+            stft_obj[channel_id].attrs["prewhitening"] = result.prewhitening.to_dict(
+                single=True
+            )
 
     spectrogram = spectre.Spectrogram(dataset=stft_obj)
     return spectrogram

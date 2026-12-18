@@ -145,7 +145,9 @@
                         "min_num_stft_windows": 2,
                         "per_window_detrend_type": "linear",
                         "pre_fft_detrend_type": "linear",
-                        "prewhitening_type": "first difference",
+                        "prewhitening": {
+                            "type": "first difference"
+                        },
                         "recoloring": true,
                         "window": {
                             "num_samples": 128,
@@ -425,7 +427,9 @@
                         "min_num_stft_windows": 2,
                         "per_window_detrend_type": "linear",
                         "pre_fft_detrend_type": "linear",
-                        "prewhitening_type": "first difference",
+                        "prewhitening": {
+                            "type": "first difference"
+                        },
                         "recoloring": true,
                         "window": {
                             "num_samples": 128,
@@ -551,7 +555,9 @@
                         "min_num_stft_windows": 2,
                         "per_window_detrend_type": "linear",
                         "pre_fft_detrend_type": "linear",
-                        "prewhitening_type": "first difference",
+                        "prewhitening": {
+                            "type": "first difference"
+                        },
                         "recoloring": true,
                         "window": {
                             "num_samples": 128,
@@ -666,7 +672,9 @@
                         "min_num_stft_windows": 2,
                         "per_window_detrend_type": "linear",
                         "pre_fft_detrend_type": "linear",
-                        "prewhitening_type": "first difference",
+                        "prewhitening": {
+                            "type": "first difference"
+                        },
                         "recoloring": true,
                         "window": {
                             "num_samples": 128,
