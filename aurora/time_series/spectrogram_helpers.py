@@ -12,7 +12,6 @@ import pandas as pd
 import xarray as xr
 from loguru import logger
 from mt_metadata.processing.aurora import DecimationLevel as AuroraDecimationLevel
-from mt_metadata.processing.fourier_coefficients import FCChannel
 from mt_timeseries.spectre.prewhitening import apply_prewhitening, apply_recoloring
 from mth5.groups import RunGroup
 
@@ -26,11 +25,6 @@ from aurora.sandbox.triage_metadata import triage_run_id
 from aurora.time_series.windowed_time_series import WindowedTimeSeries
 from aurora.time_series.windowing_scheme import window_scheme_from_decimation
 from aurora.time_series.xarray_helpers import nan_to_mean, time_axis_match
-
-
-def _prewhitening_attrs(result: FCChannel) -> dict[str, object]:
-    """Serialize fitted prewhitening metadata for transient xarray transport."""
-    return result.prewhitening.to_dict(single=True)
 
 
 def make_stft_objects(
@@ -519,7 +513,9 @@ def run_ts_to_stft(
             results=prewhitening_results,
         )
         for channel_id, result in prewhitening_results.items():
-            stft_obj[channel_id].attrs["prewhitening"] = _prewhitening_attrs(result)
+            stft_obj[channel_id].attrs["prewhitening"] = result.prewhitening.to_dict(
+                single=True
+            )
 
     spectrogram = spectre.Spectrogram(dataset=stft_obj)
     return spectrogram
