@@ -25,6 +25,7 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
 ]
 dependencies = [
+    "mt_metadata>=1.0.18",
     "mth5>=0.6.12",
     "mt-timeseries>=0.0.4",
     "numba>=0.58",

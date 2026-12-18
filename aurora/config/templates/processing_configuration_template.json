@@ -153,7 +153,9 @@
                         "min_num_stft_windows": 0,
                         "per_window_detrend_type": "linear",
                         "pre_fft_detrend_type": "linear",
-                        "prewhitening_type": "first difference",
+                        "prewhitening": {
+                            "type": "first difference"
+                        },
                         "recoloring": true,
                         "window": {
                             "additional_args": {},
@@ -285,7 +287,9 @@
                         "min_num_stft_windows": 0,
                         "per_window_detrend_type": "linear",
                         "pre_fft_detrend_type": "linear",
-                        "prewhitening_type": "first difference",
+                        "prewhitening": {
+                            "type": "first difference"
+                        },
                         "recoloring": true,
                         "window": {
                             "additional_args": {},
@@ -417,7 +421,9 @@
                         "min_num_stft_windows": 0,
                         "per_window_detrend_type": "linear",
                         "pre_fft_detrend_type": "linear",
-                        "prewhitening_type": "first difference",
+                        "prewhitening": {
+                            "type": "first difference"
+                        },
                         "recoloring": true,
                         "window": {
                             "additional_args": {},
@@ -537,7 +543,9 @@
                         "min_num_stft_windows": 0,
                         "per_window_detrend_type": "linear",
                         "pre_fft_detrend_type": "linear",
-                        "prewhitening_type": "first difference",
+                        "prewhitening": {
+                            "type": "first difference"
+                        },
                         "recoloring": true,
                         "window": {
                             "additional_args": {},

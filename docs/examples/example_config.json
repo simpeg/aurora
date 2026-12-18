@@ -94,7 +94,9 @@
                         "ey",
                         "hz"
                     ],
-                    "prewhitening_type": "first difference",
+                    "prewhitening": {
+                        "type": "first difference"
+                    },
                     "regression.max_iterations": 10,
                     "regression.max_redescending_iterations": 2,
                     "regression.minimum_cycles": 10,
@@ -178,7 +180,9 @@
                         "ey",
                         "hz"
                     ],
-                    "prewhitening_type": "first difference",
+                    "prewhitening": {
+                        "type": "first difference"
+                    },
                     "regression.max_iterations": 10,
                     "regression.max_redescending_iterations": 2,
                     "regression.minimum_cycles": 10,
@@ -262,7 +266,9 @@
                         "ey",
                         "hz"
                     ],
-                    "prewhitening_type": "first difference",
+                    "prewhitening": {
+                        "type": "first difference"
+                    },
                     "regression.max_iterations": 10,
                     "regression.max_redescending_iterations": 2,
                     "regression.minimum_cycles": 10,
@@ -337,7 +343,9 @@
                         "ey",
                         "hz"
                     ],
-                    "prewhitening_type": "first difference",
+                    "prewhitening": {
+                        "type": "first difference"
+                    },
                     "regression.max_iterations": 10,
                     "regression.max_redescending_iterations": 2,
                     "regression.minimum_cycles": 10,

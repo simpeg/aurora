@@ -12,6 +12,7 @@ import pandas as pd
 import xarray as xr
 from loguru import logger
 from mt_metadata.processing.aurora import DecimationLevel as AuroraDecimationLevel
+from mt_metadata.processing.fourier_coefficients import FCChannel
 from mt_timeseries.spectre.prewhitening import apply_prewhitening, apply_recoloring
 from mth5.groups import RunGroup
 
@@ -25,6 +26,20 @@ from aurora.sandbox.triage_metadata import triage_run_id
 from aurora.time_series.windowed_time_series import WindowedTimeSeries
 from aurora.time_series.windowing_scheme import window_scheme_from_decimation
 from aurora.time_series.xarray_helpers import nan_to_mean, time_axis_match
+
+
+def _prewhitening_attrs(result: FCChannel) -> dict[str, object]:
+    """Serialize fitted prewhitening metadata for transient xarray transport."""
+    prewhitening = result.prewhitening
+    return {
+        "type": prewhitening.type.value,
+        "ar_order": prewhitening.ar_order,
+        "ma_order": prewhitening.ma_order,
+        "fit_domain": prewhitening.fit_domain,
+        "response_convention": prewhitening.response_convention,
+        "ar_coefficients": prewhitening.ar_coefficients,
+        "ma_coefficients": prewhitening.ma_coefficients,
+    }
 
 
 def make_stft_objects(
@@ -69,7 +84,7 @@ def make_stft_objects(
     "decimation.method": "default",
     "decimation.sample_rate": 0.0625,
     "stft.per_window_detrend_type": "linear",
-    "stft.prewhitening_type": "first difference",
+    "stft.prewhitening.type": "first difference",
     "stft.window.clock_zero_type": "ignore",
     "stft.window.num_samples": 128,
     "stft.window.overlap": 32,
@@ -512,6 +527,8 @@ def run_ts_to_stft(
             sample_rate=windowing_scheme.sample_rate,
             results=prewhitening_results,
         )
+        for channel_id, result in prewhitening_results.items():
+            stft_obj[channel_id].attrs["prewhitening"] = _prewhitening_attrs(result)
 
     spectrogram = spectre.Spectrogram(dataset=stft_obj)
     return spectrogram
