@@ -25,7 +25,8 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
 ]
 dependencies = [
-    "mth5>=0.6.7",
+    "mth5>=0.6.12",
+    "mt-timeseries>=0.0.4",
     "numba>=0.58",
     "obspy",
     "psutil",

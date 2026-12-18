@@ -4,26 +4,27 @@ In future these tools should be moved to MTH5 and made methods of the Spectrogra
 For now, we can use this module as a place to aggregate functions to migrate.
 """
 
-from aurora.config.metadata.processing import Processing as AuroraProcessing
-from aurora.pipelines.time_series_helpers import truncate_to_clock_zero
-from aurora.pipelines.transfer_function_kernel import station_obj_from_row
-from aurora.pipelines.transfer_function_kernel import TransferFunctionKernel
-from aurora.sandbox.triage_metadata import triage_run_id
-from aurora.time_series.xarray_helpers import nan_to_mean
-from aurora.time_series.xarray_helpers import time_axis_match
-from aurora.time_series.windowed_time_series import WindowedTimeSeries
-from aurora.time_series.windowing_scheme import window_scheme_from_decimation
-from loguru import logger
-from mt_metadata.processing.aurora import DecimationLevel as AuroraDecimationLevel
-from mth5.groups import RunGroup
-from mth5.processing.spectre.prewhitening import apply_prewhitening
-from mth5.processing.spectre.prewhitening import apply_recoloring
 from typing import Literal, Optional
 
 import mth5.timeseries.spectre as spectre
 import numpy as np
 import pandas as pd
 import xarray as xr
+from loguru import logger
+from mt_metadata.processing.aurora import DecimationLevel as AuroraDecimationLevel
+from mt_timeseries.spectre.prewhitening import apply_prewhitening, apply_recoloring
+from mth5.groups import RunGroup
+
+from aurora.config.metadata.processing import Processing as AuroraProcessing
+from aurora.pipelines.time_series_helpers import truncate_to_clock_zero
+from aurora.pipelines.transfer_function_kernel import (
+    station_obj_from_row,
+    TransferFunctionKernel,
+)
+from aurora.sandbox.triage_metadata import triage_run_id
+from aurora.time_series.windowed_time_series import WindowedTimeSeries
+from aurora.time_series.windowing_scheme import window_scheme_from_decimation
+from aurora.time_series.xarray_helpers import nan_to_mean, time_axis_match
 
 
 def make_stft_objects(
@@ -484,7 +485,7 @@ def run_ts_to_stft(
     # need to remove any nans before windowing, or else if there is a single
     # nan then the whole channel becomes nan.
     run_xrds = nan_to_mean(run_xrds_orig)
-    run_xrds = apply_prewhitening(decimation_obj.stft.prewhitening_type, run_xrds)
+    run_xrds, prewhitening_results = apply_prewhitening(decimation_obj.stft, run_xrds)
     run_xrds = truncate_to_clock_zero(decimation_obj, run_xrds)
     windowing_scheme = window_scheme_from_decimation(decimation_obj)
     windowed_obj = windowing_scheme.apply_sliding_window(
@@ -505,7 +506,12 @@ def run_ts_to_stft(
     )
 
     if decimation_obj.stft.recoloring:
-        stft_obj = apply_recoloring(decimation_obj.stft.prewhitening_type, stft_obj)
+        stft_obj = apply_recoloring(
+            decimation_obj.stft,
+            stft_obj,
+            sample_rate=windowing_scheme.sample_rate,
+            results=prewhitening_results,
+        )
 
     spectrogram = spectre.Spectrogram(dataset=stft_obj)
     return spectrogram
@@ -543,7 +549,6 @@ def calibrate_stft_obj(
         Time series of calibrated Fourier coefficients
     """
     for channel_id in stft_obj.keys():
-
         channel = run_obj.get_channel(channel_id)
         channel_response = channel.channel_response
         if not channel_response.filters_list:
