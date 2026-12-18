@@ -30,16 +30,7 @@ from aurora.time_series.xarray_helpers import nan_to_mean, time_axis_match
 
 def _prewhitening_attrs(result: FCChannel) -> dict[str, object]:
     """Serialize fitted prewhitening metadata for transient xarray transport."""
-    prewhitening = result.prewhitening
-    return {
-        "type": prewhitening.type.value,
-        "ar_order": prewhitening.ar_order,
-        "ma_order": prewhitening.ma_order,
-        "fit_domain": prewhitening.fit_domain,
-        "response_convention": prewhitening.response_convention,
-        "ar_coefficients": prewhitening.ar_coefficients,
-        "ma_coefficients": prewhitening.ma_coefficients,
-    }
+    return result.prewhitening.to_dict(single=True)
 
 
 def make_stft_objects(
